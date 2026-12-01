@@ -1,11 +1,11 @@
+import { initSidePanelTabScope } from '@/lib/sidepanel/tabScope';
+
 const AUDIO_REFERER_RULE = 1;
 const BCUT_ORIGIN_RULE = 2;
 
 export default defineBackground(() => {
-  // Clicking the toolbar icon opens the side panel.
-  browser.sidePanel
-    .setPanelBehavior({ openPanelOnActionClick: true })
-    .catch(console.error);
+  // Scope the side panel to recognized Bilibili video tabs; clicking the toolbar icon toggles it there.
+  void initSidePanelTabScope();
 
   // Header fixes fetch() can't make itself, for this extension's own requests only. Session rules
   // are cleared when the browser restarts, so they are re-added whenever the worker starts.
